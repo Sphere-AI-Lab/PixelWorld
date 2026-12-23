@@ -5,7 +5,7 @@
 
 <p>
   <a href="https://spherelab.ai/PixelWorld/"><img alt="Project Page" src="https://img.shields.io/badge/Project%20Page-spherelab.ai%2FPixelWorld-1e6f50?style=flat-square"></a>
-  <a href="https://spherelab.ai/PixelWorld/#demos"><img alt="Interactive Demos" src="https://img.shields.io/badge/Interactive%20Demos-18%20Videos%20%2B%20Full%20Code-164e87?style=flat-square"></a>
+  <a href="https://spherelab.ai/PixelWorld/#demos"><img alt="Interactive Demos" src="https://img.shields.io/badge/Interactive%20Demos-Videos%20%2B%20Full%20Code-164e87?style=flat-square"></a>
   <a href="LICENSE"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/License-Apache%202.0-555555?style=flat-square"></a>
 </p>
 
@@ -19,7 +19,7 @@
 <br/>
 
 <img src="assets/hero_demos.gif" alt="PixelWorld Live Rollouts by GPT-6.3-Astra across I2V, Embodied, Video Editing, and T2V" width="96%"/>
-<p><em>Four raw RGB videos generated directly by executable Python programs written by <strong>GPT-6.3-Astra</strong>—no physics engine, 3D renderer, or diffusion model. Explore all 18 HD demos and unabridged code on the <a href="https://spherelab.ai/PixelWorld/#demos">Project Page</a>.</em></p>
+<p><em>Four raw RGB videos generated directly by executable Python programs written by <strong>GPT-6.3-Astra</strong>—no physics engine, 3D renderer, or diffusion model. Explore interactive demos and unabridged code on the <a href="https://spherelab.ai/PixelWorld/#demos">Project Page</a>.</em></p>
 
 </div>
 
