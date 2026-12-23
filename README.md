@@ -99,18 +99,36 @@ Holding the LLM backbone fixed, pixel programming avoids both 3D scene construct
 
 ---
 
+## Mechanistic Insights: White-Box Physics Probing & Programmatic Perception
+
+Because PixelWorld outputs executable Python programs rather than opaque latent activations, we can directly probe what physical knowledge is encoded inside `generate.py` and how LLMs perceive scenes without a visual encoder:
+
+<p align="center">
+  <img src="assets/fig_probe.png" alt="White-Box Program-to-Physics Probe and Code Error Evolution" width="96%"/>
+  <br/>
+  <em><strong>Program-to-Physics Probe.</strong> Even after AST comment stripping and identifier anonymization, a blind evaluator recovers 100% of true qualitative outcomes from GPT-6.3-Astra programs (vs. 8.3% prompt-only), while structural physics errors drop from 54.2% to 4.2% across LLM tiers.</em>
+</p>
+
+<p align="center">
+  <img src="assets/fig_visual_access.png" alt="Programmatic Perception vs Visual Frame Inspection" width="96%"/>
+  <br/>
+  <em><strong>Programmatic perception without a visual encoder.</strong> Deprived of image viewing, LLMs construct a compensatory perception pipeline in Python (ASCII spatial grids, connected-component masks, gradient profiles, and multi-frame trackers), preserving 2D Spatial IoU nearly losslessly while visual inspection resolves holistic support drop-offs.</em>
+</p>
+
+---
+
 ## Visual Quality & Efficiency
 
 <p align="center">
   <img src="assets/fig_appearance.png" alt="Visual Quality Comparison With and Without Reference Pixels" width="96%"/>
   <br/>
-  <em><strong>Visual quality with and without reference pixels.</strong> Left &amp; center: strong photographic fidelity via pixel reuse on Physics-IQ and PCVE. Right: physical accuracy vs. photographic realism trade-off on text-only PhyGenBench.</em>
+  <em><strong>Visual quality with and without reference pixels.</strong> With reference pixels (I2V &amp; video editing), observed-texture reuse approaches diffusion realism while preserving physical outcomes. Without reference pixels (T2V), physical plausibility and natural texture realism decouple cleanly.</em>
 </p>
 
 <p align="center">
-  <img src="assets/fig_cost.png" alt="Physics-IQ Score vs Cost Pareto Frontier" width="62%"/>
+  <img src="assets/fig_cost.png" alt="Empirical Physics-IQ Score vs Cost Frontier" width="68%"/>
   <br/>
-  <em><strong>Cost &amp; test-time scaling.</strong> GPT-6.2-Sol (Medium) beats Seedance 2.5 on Physics-IQ at ~$0.258 per 5-second 720p clip (~1/5 of Seedance 2.5's listed price).</em>
+  <em><strong>Empirical accuracy–cost frontier across all 29 priced configurations.</strong> Lightweight configurations such as GPT-6.1-Sol (Low, $0.043) and GPT-6.2-Sol (Medium, $0.258) outperform commercial video APIs at lower token cost, while GPT-6.3-Astra (High, $1.906) sets the accuracy ceiling at 60.46.</em>
 </p>
 
 ---
