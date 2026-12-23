@@ -1,0 +1,517 @@
+(function(){const a=document.createElement("link").relList;if(a&&a.supports&&a.supports("modulepreload"))return;for(const s of document.querySelectorAll('link[rel="modulepreload"]'))n(s);new MutationObserver(s=>{for(const r of s)if(r.type==="childList")for(const l of r.addedNodes)l.tagName==="LINK"&&l.rel==="modulepreload"&&n(l)}).observe(document,{childList:!0,subtree:!0});function t(s){const r={};return s.integrity&&(r.integrity=s.integrity),s.referrerPolicy&&(r.referrerPolicy=s.referrerPolicy),s.crossOrigin==="use-credentials"?r.credentials="include":s.crossOrigin==="anonymous"?r.credentials="omit":r.credentials="same-origin",r}function n(s){if(s.ep)return;s.ep=!0;const r=t(s);fetch(s.href,r)}})();const k=[{name:"Siyuan Ma",aff:"1",bold:!0},{name:"Ruotian Peng",aff:"2,3"},{name:"Yuntian Wang",aff:"4"},{name:"YuAn Wang",aff:"5"},{name:"Yu Qi",aff:"6"},{name:"Wenqian Zhang",aff:"4"},{name:"Feiyang Liu",aff:"7"},{name:"Cheng Ye",aff:"8"},{name:"Yixuan Ye",aff:"9"},{name:"Yatian Pang",aff:"10"},{name:"Siyuan Wang",aff:"1"},{name:"Zhen Liu",aff:"4"},{name:"Yandong Wen",aff:"2"},{name:"Weiyang Liu",aff:"1",bold:!0}],S=["¹CUHK","²Westlake University","³ZJU","⁴CUHK-SZ","⁵Independent","⁶NEU","⁷SCUT","⁸UCSD","⁹CSU","¹⁰NVIDIA"],f=[{id:"astra_robojudge_0041",filter:"embodied",model:"GPT-6.3-Astra",modelTone:"astra",benchmark:"RoboJudge · Case 0041",title:"Two-Handed Dragon Fruit Grasp (Figure 2)",prompt:"In a fixed robotic workspace, a rigid and physically consistent embodied robotic arm with high stability and no deformation proceeds to place the pink dragon fruit on the grey round plate.",video:"./media/astra_robojudge_0041.mp4",mode:"single",fullCodeFile:"./code/astra_robojudge_0041.py",fullCodeLines:388,codeTitle:"generate.py — Full Unabridged GPT-6.3-Astra Program (388 lines)"},{id:"astra_rbench_0042",filter:"embodied",model:"GPT-6.3-Astra",modelTone:"astra",benchmark:"RBench · Case 0042",title:"Precision Object Manipulation & Insertion",prompt:"Instruction-conditioned robotic manipulation rollout generated directly in RGB space without robotics-specific training.",video:"./media/astra_rbench_0042.mp4",mode:"single",fullCodeFile:"./code/astra_rbench_0042.py",fullCodeLines:287,codeTitle:"generate.py — Full Unabridged GPT-6.3-Astra Program (287 lines)"},{id:"astra_worldarena_408",filter:"embodied",model:"GPT-6.3-Astra",modelTone:"astra",benchmark:"WorldArena2 · Ep. 408",title:"Embodied Pouring & Workspace Rollout",prompt:"Instruction-conditioned container pouring rollout on WorldArena2 Track 1 (1,000 episodes).",video:"./media/astra_worldarena_408.mp4",mode:"single",codeTitle:"generate.py — Articulated Pouring Rollout",code:`# Plan tabletop approach, lift, tilt, and pour phases
+for t in range(T):
+    ee_pose, tilt_angle = eval_pouring_schedule(t / T)
+    frame = render_articulated_arm(clean_table, arm_patches, ee_pose)
+    frame = composite_tilted_container(frame, container_tex, ee_pose, tilt_angle)
+    frames[t] = frame
+artifact_io.save(frames, case_dir)`},{id:"sol_robojudge_0005",filter:"embodied",model:"GPT-6.2-Sol",modelTone:"sol",benchmark:"RoboJudge · Case 0005",title:"Tabletop Pick-and-Place Trajectory",prompt:"Rigid embodied robotic arm executing tabletop pick-and-place conditioned on the initial frame and instruction.",video:"./media/robojudge_demo.mp4",mode:"single",codeTitle:"generate.py — Rigid Gripper & Object Layering",code:`# Separate static background and articulated arm segments
+clean_bg = inpaint_table_background(first_frame, arm_and_obj_mask)
+for t in range(120):
+    arm_pose, held = step_pick_place(t / 24.0)
+    frames[t] = layer_back_to_front(clean_bg, arm_pose, obj_sprite, held)
+artifact_io.save(frames, case_dir)`},{id:"astra_piq_0001",filter:"piq",model:"GPT-6.3-Astra",modelTone:"astra",benchmark:"Physics-IQ · Case 0001",title:"Ball & Block Simultaneous Free-Fall",prompt:"Given the initial photographed frame, predict the physically accurate 5-second continuation at 720p / 24 FPS with exact pixel-identical first frame.",video:"./media/astra_piq_01.mp4",mode:"single",fullCodeFile:"./code/astra_piq_0001.py",fullCodeLines:496,codeTitle:"generate.py — Full Unabridged GPT-6.3-Astra Program (496 lines)"},{id:"astra_piq_0019",filter:"piq",model:"GPT-6.3-Astra",modelTone:"astra",benchmark:"Physics-IQ · Case 0019",title:"Uphill Rolling Ball & Apex Reversal",prompt:"Predict the deceleration, apex reversal at ~0.5 s, and downhill acceleration of a ball rolling up an inclined ramp.",video:"./media/astra_piq_19.mp4",mode:"single",fullCodeFile:"./code/astra_piq_0019.py",fullCodeLines:351,codeTitle:"generate.py — Full Unabridged GPT-6.3-Astra Program (351 lines)"},{id:"astra_piq_0007",filter:"piq",model:"GPT-6.3-Astra",modelTone:"astra",benchmark:"Physics-IQ · Case 0007",title:"Multi-Object Rigid Dynamics Continuation",prompt:"Predict 5 seconds of rigid-body contact and perspective-consistent motion from a single real-world frame.",video:"./media/astra_piq_07.mp4",mode:"single",codeTitle:"generate.py — Calibrated Pixel-Space Dynamics",code:`frames[0] = first_frame.copy()  # Exact first-frame preservation
+bg = reconstruct_background(first_frame, fg_mask)
+for t in range(1, 120):
+    state = integrate_rigid_step(state, dt=1.0 / 24.0)
+    frames[t] = composite_with_shadows(bg, sprites, state)
+artifact_io.save(frames, case_dir)`},{id:"claude_piq_0001",filter:"piq",model:"Claude Opus 5.5",modelTone:"claude",benchmark:"Physics-IQ · Case 0001",title:"Cross-Model Comparison (Claude Opus 5.5)",prompt:"Same Physics-IQ scene synthesized by PixelWorld with Claude Opus 5.5 (High effort), achieving top Inverse-MSE (47.05) across all models.",video:"./media/piq_demo.mp4",mode:"single",codeTitle:"generate.py — Claude Opus 5.5 Direct RGB Rollout",code:`# Independent Python program synthesized by Claude Opus 5.5
+frames[0] = first_frame.copy()
+bg = sample_nearby_textures(first_frame, obj_mask)
+for t in range(1, 120):
+    y_ball, y_block = integrate_gravity(t / 24.0, g=g_px)
+    frames[t] = render_falling_bodies(bg, ball_patch, block_patch, y_ball, y_block)
+artifact_io.save(frames, case_dir)`},{id:"astra_wmle_p18",filter:"wmle",model:"GPT-6.3-Astra",modelTone:"astra",benchmark:"Last Exam · P18",title:"Laser Reflection & Specular Optics",prompt:"Predict the exact reflected laser trajectory and beam-target intersection from the initial optical bench image.",video:"./media/astra_wmle_p18.mp4",mode:"single",fullCodeFile:"./code/astra_wmle_p18.py",fullCodeLines:146,codeTitle:"generate.py — Full Unabridged GPT-6.3-Astra Program (146 lines)"},{id:"astra_wmle_p21",filter:"wmle",model:"GPT-6.3-Astra",modelTone:"astra",benchmark:"Last Exam · P21",title:"Hydrostatic Equilibrium & Fluid Level",prompt:"Predict hydrostatic liquid level equilibration across connected vessels from the initial frame.",video:"./media/astra_wmle_p21.mp4",mode:"single",codeTitle:"generate.py — Hydrostatic Pressure Equilibration",code:`# Integrate damped communicating-vessels oscillation to equilibrium level
+for t in range(120):
+    h1, h2 = step_communicating_vessels(h1, h2, dt=1 / 24.0, damping=0.45)
+    frames[t] = render_liquid_columns(clean_bg, vessel_masks, h1, h2)
+artifact_io.save(frames, case_dir)`},{id:"astra_wmle_p14",filter:"wmle",model:"GPT-6.3-Astra",modelTone:"astra",benchmark:"Last Exam · P14",title:"Calibrated Mechanics & Rigid Motion",prompt:"Predict quantitative mechanical motion on the calibrated 1344×768 World Models’ Last Exam canvas.",video:"./media/astra_wmle_p14.mp4",mode:"single",codeTitle:"generate.py — Calibrated 1344×768 Simulation",code:`# Sub-stepped rigid-body integration at 16 substeps per frame
+for t in range(120):
+    for _ in range(16):
+        state = rk4_step(state, dt / 16.0)
+    frames[t] = composite_scene(bg_canvas, extracted_sprites, state)
+artifact_io.save(frames, case_dir)`},{id:"gemini_wmle_p21",filter:"wmle",model:"Gemini Hydrogen",modelTone:"gemini",benchmark:"Last Exam · P21",title:"Cross-Model Comparison (Gemini Hydrogen)",prompt:"Same World Models’ Last Exam P21 hydrostatics scene synthesized by PixelWorld with Gemini Hydrogen.",video:"./media/wmle_demo.mp4",mode:"single",codeTitle:"generate.py — Gemini Hydrogen Hydrostatics Program",code:`# Synthesized directly in Python by Gemini Hydrogen
+for t in range(120):
+    levels = update_hydrostatic_state(levels, dt=1 / 24.0)
+    frames[t] = composite_fluid_pixels(first_frame, vessel_roi, levels)
+artifact_io.save(frames, case_dir)`},{id:"astra_pcve_heavy",filter:"pcve",model:"GPT-6.3-Astra",modelTone:"astra",benchmark:"PCVE · Air Hockey",title:"Counterfactual Heavy Striker Edit",prompt:"Increase the striker mass in the source air-hockey chain video and recompute the downstream collision chain while preserving source textures.",video:"./media/astra_pcve_heavy_striker.mp4",mode:"single",codeTitle:"generate.py — Momentum-Conserving Collision Chain",code:`# Track source pucks across 96 frames & recompute post-impact velocities
+v1_new, v2_new = elastic_1d_collision(m1_heavy, m2, v1_in, v2_in, e=restitution)
+for t in range(96):
+    positions = step_chain_collisions(positions, velocities, dt=1 / 24.0)
+    frames[t] = composite_pucks_on_table(clean_table, puck_patches, positions)
+artifact_io.save(frames, case_dir)`},{id:"astra_pcve_remove",filter:"pcve",model:"GPT-6.3-Astra",modelTone:"astra",benchmark:"PCVE · Air Hockey",title:"Remove Middle Mallet Counterfactual",prompt:"Remove the middle mallet from the source video so the striker travels directly across the cleared gap.",video:"./media/astra_pcve_remove_mallet.mp4",mode:"single",codeTitle:"generate.py — Object Erasure & Trajectory Continuation",code:`# Erase middle mallet using temporal median of unoccluded table pixels
+clean_table = temporal_median_background(source_frames, mallet_masks)
+for t in range(96):
+    pos = integrate_unobstructed_slide(x0, v0, mu_table, t / 24.0)
+    frames[t] = composite_striker(clean_table, striker_patch, pos)
+artifact_io.save(frames, case_dir)`},{id:"claude_pcve_0000",filter:"pcve",model:"Claude Opus 5.5",modelTone:"claude",benchmark:"PCVE · Case 0000",title:"Direct RGB vs. 3D Blender (Side-by-Side)",prompt:"Counterfactual rigid-body edit comparing PixelWorld (Direct RGB, preserving real pixels) against Controlled 3D Blender.",video:"./media/pcve_pw.mp4",compareVideo:"./media/pcve_blender.mp4",compareLabels:["PixelWorld (Claude Opus 5.5 · Direct RGB)","Controlled 3D Blender Baseline"],mode:"compare",codeTitle:"generate.py — Source-Pixel Reuse vs. 3D Reconstruction",code:`# Reuse exact photographed object & table pixels instead of 3D meshes
+clean_bg = inpaint_moving_objects(source_frames, tracked_masks)
+for t in range(96):
+    xA, xB = integrate_edited_collision(t / 24.0, mass_ratio=4.0)
+    frames[t] = composite_real_patches(clean_bg, (texA, xA), (texB, xB))
+artifact_io.save(frames, case_dir)`},{id:"claude_pcve_0022",filter:"pcve",model:"Claude Opus 5.5",modelTone:"claude",benchmark:"PCVE · Case 0022",title:"Remove Football Obstruction (Side-by-Side)",prompt:"Remove the obstructing football so the pink ball rolls unimpeded (PixelWorld Direct RGB vs. Controlled 3D Blender).",video:"./media/pcve_pw2.mp4",compareVideo:"./media/pcve_blender2.mp4",compareLabels:["PixelWorld (Claude Opus 5.5 · Direct RGB)","Controlled 3D Blender Baseline"],mode:"compare",codeTitle:"generate.py — Obstruction Removal & Inertial Roll",code:`# Erase obstructing football & extrapolate pink ball past collision time
+floor_bg = median_floor_without_football(source_frames, football_mask)
+for t in range(96):
+    pos = x0 + v0 * (t / 24.0)
+    frames[t] = composite_ball(floor_bg, pink_ball_patch, pos)
+artifact_io.save(frames, case_dir)`},{id:"astra_phygen_001",filter:"t2v",model:"GPT-6.3-Astra",modelTone:"astra",benchmark:"PhyGenBench · T2V #1",title:"Zero-Reference Procedural Physics (T2V)",prompt:"Text-only video synthesis: construct scene geometry, lighting, shadows, and physical dynamics entirely from scratch in Python.",video:"./media/astra_phygen_001.mp4",mode:"single",codeTitle:"generate.py — From-Scratch Procedural Rendering",code:`# Build 3D-to-2D camera, lighting, and physical simulation purely in NumPy
+camera = PerspectiveCamera(fov=42, pos=(0, -3.2, 1.4), look_at=(0, 0, 0.5))
+for t in range(120):
+    sim = step_physics(sim, dt=1 / 24.0)
+    frames[t] = render_shaded_scene(H, W, camera, sim, light_dir)
+artifact_io.save(frames, case_dir)`},{id:"astra_phygen_015",filter:"t2v",model:"GPT-6.3-Astra",modelTone:"astra",benchmark:"PhyGenBench · T2V #15",title:"Text-to-Video Physical Dynamics (#15)",prompt:"Pure text-to-video synthesis by GPT-6.3-Astra on PhyGenBench, achieving 0.833 Closed score (tied #1 with Gemini Hydrogen).",video:"./media/astra_phygen_015.mp4",mode:"single",codeTitle:"generate.py — Analytic Lighting & Motion Synthesis",code:`# Construct procedural scene appearance and integrate governing equations
+for t in range(120):
+    state = integrate_dynamics(state, dt=1 / 24.0)
+    frames[t] = draw_antialiased_frame(H, W, state)
+artifact_io.save(frames, case_dir)`}],G=[{group:"Video generation baselines",name:"FLUX 3 Large",piq:51.11,wmle:null,phygen:null,pcve:null,reportedAll:!0},{group:"Video generation baselines",name:"Cosmos 3 Super",piq:42.68,wmle:42.46,phygen:null,pcve:null,reportedAll:!0},{group:"Video generation baselines",name:"Seedance 2.5",piq:42.43,wmle:57.76,phygen:null,pcve:-.087,reportedAll:!0},{group:"Video generation baselines",name:"MiniMax H3",piq:39.79,wmle:54.89,phygen:.61,pcve:-.096,reportedAll:!0},{group:"Video generation baselines",name:"Wan 2.2-14B",piq:32.2,wmle:35.66,phygen:null,pcve:null,reportedAll:!0},{group:"Video generation baselines",name:"Wan 2.2 TI2V-5B",piq:null,wmle:null,phygen:.54,pcve:null,reportedAll:!0},{group:"Video generation baselines",name:"Wan 2.1-VACE",piq:null,wmle:null,phygen:null,pcve:-.042,reportedAll:!0},{group:"Hybrid baselines (prior work)",name:"Claude + Blender + Seedance 2.5",piq:null,wmle:65.52,phygen:null,pcve:null,reportedAll:!0},{group:"Hybrid baselines (prior work)",name:"Coda-DaVinci + Seedance 2.5",piq:null,wmle:60.77,phygen:null,pcve:null,reportedAll:!0},{group:"Hybrid baselines (prior work)",name:"VideoCoCo + Seedance 2.5",piq:null,wmle:59.37,phygen:null,pcve:null,reportedAll:!0},{group:"Hybrid baselines (prior work)",name:"Video-Coder-9B + MiniMax H3",piq:null,wmle:null,phygen:.67,pcve:null,reportedAll:!0},{group:"Hybrid baselines (prior work)",name:"VideoCoCo + OmniWeaving",piq:null,wmle:null,phygen:.56,pcve:null,reportedAll:!0},{group:"Hybrid baselines (prior work)",name:"VideoPhysEdit + Wan-Move",piq:null,wmle:null,phygen:null,pcve:.492,reportedAll:!0},{group:"Controlled baselines (same GPT-6.2-Sol)",name:"GPT-6.2-Sol + Blender",piq:42.36,wmle:45.96,phygen:.769,pcve:.323},{group:"Controlled baselines (same GPT-6.2-Sol)",name:"GPT-6.2-Sol + Blender + MiniMax H3",piq:47.16,wmle:51.52,phygen:.778,pcve:.098},{group:"PixelWorld (pixel programming)",name:"GPT-6.3-Astra",piq:60.46,wmle:73.54,phygen:.833,pcve:.788,ours:!0,best:!0},{group:"PixelWorld (pixel programming)",name:"Gemini Hydrogen",piq:54.93,wmle:62.47,phygen:.833,pcve:.746,ours:!0},{group:"PixelWorld (pixel programming)",name:"GPT-6.2-Astra",piq:54.04,wmle:69.57,phygen:.831,pcve:.745,ours:!0},{group:"PixelWorld (pixel programming)",name:"GPT-6.2-Sol",piq:52.71,wmle:69.52,phygen:.826,pcve:.729,ours:!0},{group:"PixelWorld (pixel programming)",name:"Claude Opus 5.5",piq:50.7,wmle:61.72,phygen:.826,pcve:.67,ours:!0},{group:"PixelWorld (pixel programming)",name:"GPT-6.1-Sol",piq:48.39,wmle:67.6,phygen:.823,pcve:.709,ours:!0},{group:"PixelWorld (pixel programming)",name:"Qwen4 Max",piq:45.88,wmle:72.13,phygen:.81,pcve:.616,ours:!0},{group:"PixelWorld (pixel programming)",name:"MiniMax M4",piq:44.96,wmle:60.71,phygen:.821,pcve:.628,ours:!0},{group:"PixelWorld (pixel programming)",name:"Kimi K3",piq:43.78,wmle:56.99,phygen:.784,pcve:.451,ours:!0},{group:"PixelWorld (pixel programming)",name:"GPT-5.6-Sol",piq:41.47,wmle:55.8,phygen:.803,pcve:.312,ours:!0},{group:"PixelWorld (pixel programming)",name:"DeepSeek-V4.1-Flash",piq:38.16,wmle:61.5,phygen:.719,pcve:.235,ours:!0},{group:"PixelWorld (pixel programming)",name:"Hunyuan HY4",piq:37.69,wmle:45.42,phygen:.78,pcve:.265,ours:!0},{group:"PixelWorld (pixel programming)",name:"GPT-5.6-Terra",piq:37.68,wmle:58.83,phygen:.781,pcve:.28,ours:!0},{group:"PixelWorld (pixel programming)",name:"GPT-5.6-Luna",piq:36.53,wmle:47.88,phygen:.733,pcve:.229,ours:!0}],A=[{group:"Video generation baselines",name:"MiniMax H3",rbench:.325,robojudge:3.716,worldarena:69.68,reportedCols:["robojudge"]},{group:"Video generation baselines",name:"Cosmos 3 Super",rbench:.254,robojudge:3.497,worldarena:59.86,reportedCols:["robojudge"]},{group:"Video generation baselines",name:"Wan 2.2 TI2V-5B",rbench:.067,robojudge:2.584,worldarena:51.96,reportedCols:["robojudge"]},{group:"PixelWorld (pixel programming)",name:"GPT-6.3-Astra",rbench:.439,robojudge:4.11,worldarena:69.92,ours:!0,best:!0},{group:"PixelWorld (pixel programming)",name:"GPT-6.2-Sol",rbench:.283,robojudge:3.84,worldarena:67.06,ours:!0}],L=[{group:"Image diffusion models",name:"Qwen-Image 2.1",omniphys:.212,phyedit:6.44},{group:"Image diffusion models",name:"MiniMax H3 Image",omniphys:.438,phyedit:7.599},{group:"PixelWorld (pixel programming)",name:"GPT-6.3-Astra",omniphys:.526,phyedit:8.253,ours:!0,best:!0},{group:"PixelWorld (pixel programming)",name:"GPT-6.2-Astra",omniphys:.511,phyedit:8.027,ours:!0},{group:"PixelWorld (pixel programming)",name:"Claude Opus 5.5",omniphys:.478,phyedit:7.734,ours:!0},{group:"PixelWorld (pixel programming)",name:"Gemini Hydrogen",omniphys:.474,phyedit:7.766,ours:!0},{group:"PixelWorld (pixel programming)",name:"GPT-6.1-Sol",omniphys:.471,phyedit:7.761,ours:!0},{group:"PixelWorld (pixel programming)",name:"GPT-6.2-Sol",omniphys:.464,phyedit:7.986,ours:!0},{group:"PixelWorld (pixel programming)",name:"DeepSeek-V4.1-Flash",omniphys:.394,phyedit:6.445,ours:!0}],q=[{model:"GPT-6.3-Astra",piqNo:58.41,piqYes:60.46,pcveNo:.815,pcveYes:.788},{model:"GPT-6.2-Sol",piqNo:47.21,piqYes:52.71,pcveNo:.716,pcveYes:.729},{model:"GPT-6.1-Sol",piqNo:44.2,piqYes:48.39,pcveNo:.646,pcveYes:.709},{model:"GPT-5.6-Sol",piqNo:37.85,piqYes:41.47,pcveNo:.308,pcveYes:.312},{model:"DeepSeek-V4.1-Flash",piqNo:34.18,piqYes:38.16,pcveNo:.182,pcveYes:.235}],x=`@article{ma2026pixelworld,
+  title   = {PixelWorld: Physically Consistent Video Generation with Pixel Programming},
+  author  = {Ma, Siyuan and Peng, Ruotian and Wang, Yuntian and Wang, YuAn and Qi, Yu and Zhang, Wenqian and Liu, Feiyang and Ye, Cheng and Ye, Yixuan and Pang, Yatian and Wang, Siyuan and Liu, Zhen and Wen, Yandong and Liu, Weiyang},
+  journal = {arXiv preprint},
+  year    = {2026}
+}`;function w(o){return o.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")}function E(o){const a=w(o);return a.trimStart().startsWith("#")?`<span class="cm">${a}</span>`:a.replace(/\b(def|class|for|in|range|if|elif|else|return|import|from|as|with|while|try|except|None|True|False)\b/g,'<span class="kw">$1</span>').replace(/\b(\d+(?:\.\d+)?)\b/g,'<span class="num">$1</span>')}function B(o){return o.split(`
+`).map((a,t)=>`<div class="code-line"><span class="code-ln">${t+1}</span><span class="code-txt">${E(a)}</span></div>`).join("")}function c(o,a=2,t=!1){if(o==null)return'<span style="color:#969696">—</span>';const n=o.toFixed(a);return t?`<u class="reported" title="Reported from prior work or official leaderboard">${n}</u>`:n}function V(){let o=`
+    <table class="method-table">
+      <thead>
+        <tr>
+          <th>Method</th>
+          <th>Physics-IQ ↑ (I2V)</th>
+          <th>Last Exam ↑ (I2V)</th>
+          <th>PhyGenBench ↑ (T2V)</th>
+          <th>PCVE ↑ (V2V)</th>
+        </tr>
+      </thead>
+      <tbody>
+  `,a="";for(const t of G){t.group!==a&&(a=t.group,o+=`<tr class="group-row"><td colspan="5">${a}</td></tr>`);const n=!!t.reportedAll;o+=`
+      <tr class="${t.best?"best-row":""}">
+        <td>${t.name}</td>
+        <td>${c(t.piq,2,n)}</td>
+        <td>${c(t.wmle,2,n)}</td>
+        <td>${c(t.phygen,3,n)}</td>
+        <td>${c(t.pcve,3,n)}</td>
+      </tr>
+    `}return o+'</tbody></table><p class="table-note"><strong>Bold</strong> marks the best score. <u class="reported">Underlined</u> values are reported from prior work or official leaderboards; dashes denote unreported results.</p>'}function I(){let o=`
+    <table class="method-table">
+      <thead>
+        <tr>
+          <th>Method</th>
+          <th>RBench ↑</th>
+          <th>RoboJudge ↑</th>
+          <th>WorldArena2 ↑</th>
+        </tr>
+      </thead>
+      <tbody>
+  `,a="";for(const t of A){t.group!==a&&(a=t.group,o+=`<tr class="group-row"><td colspan="4">${a}</td></tr>`);const n=new Set(t.reportedCols||[]);o+=`
+      <tr class="${t.best?"best-row":""}">
+        <td>${t.name}</td>
+        <td>${c(t.rbench,3,n.has("rbench"))}</td>
+        <td>${c(t.robojudge,3,n.has("robojudge"))}</td>
+        <td>${c(t.worldarena,2,n.has("worldarena"))}</td>
+      </tr>
+    `}return o+'</tbody></table><p class="table-note"><strong>Bold</strong> marks the best score. <u class="reported">Underlined</u> values are reported from prior evaluations (official RoboJudge scores). RBench is judged by GPT-6.1-Sol; WorldArena2 averages the 11 metrics without unreleased ground-truth videos.</p>'}function $(){let o=`
+    <table class="method-table">
+      <thead>
+        <tr>
+          <th>Method</th>
+          <th>OmniPhys ↑ (T2I)</th>
+          <th>PhyEditBench ↑ (I2I)</th>
+        </tr>
+      </thead>
+      <tbody>
+  `,a="";for(const t of L)t.group!==a&&(a=t.group,o+=`<tr class="group-row"><td colspan="3">${a}</td></tr>`),o+=`
+      <tr class="${t.best?"best-row":""}">
+        <td>${t.name}</td>
+        <td>${c(t.omniphys,3)}</td>
+        <td>${c(t.phyedit,3)}</td>
+      </tr>
+    `;return o+'</tbody></table><p class="table-note"><strong>Bold</strong> marks the best score. All image methods are evaluated under the same protocol (OmniPhys Joint; PhyEditBench TypeE Overall judged by GPT-6.1-Sol).</p>'}function M(){return`
+    <table class="method-table">
+      <thead>
+        <tr>
+          <th>Pipeline (Fixed LLM: GPT-6.2-Sol)</th>
+          <th>Physics-IQ ↑</th>
+          <th>Last Exam ↑</th>
+          <th>PhyGenBench ↑</th>
+          <th>PCVE ↑</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>GPT-6.2-Sol + Blender 4.5</td><td>42.36</td><td>45.96</td><td>0.769</td><td>0.323</td></tr>
+        <tr><td>GPT-6.2-Sol + Blender + MiniMax H3 Turbo</td><td>47.16</td><td>51.52</td><td>0.778</td><td>0.098</td></tr>
+        <tr class="best-row"><td>PixelWorld (pixel programming)</td><td>52.71</td><td>69.52</td><td>0.826</td><td>0.729</td></tr>
+      </tbody>
+    </table>
+    <p class="table-note">All three controlled pipelines share the same GPT-6.2-Sol backbone, isolated workspace, and call budget.</p>
+    <figure class="bordered">
+      <img src="./media/fig3_pipeline.png" alt="Controlled rendering pipeline comparison" />
+      <figcaption>Controlled pipeline comparison under fixed GPT-6.2-Sol. Pixel programming avoids both 3D scene construction distortion and downstream diffusion drift across all four video benchmarks.</figcaption>
+    </figure>
+  `}const v=new Map;function W(){const o=document.querySelector("#app");o.innerHTML=`
+    <header class="site-header">
+      <div class="site-header-inner">
+        <div class="navbar-logo">
+          <a href="https://spherelab.ai/blog" target="_blank" rel="noopener noreferrer">Rotating Sphere</a>
+        </div>
+        <nav class="header-links">
+          <a href="#demos">Demos &amp; Full Code</a>
+          <a href="#method">Method</a>
+          <a href="#results">Benchmarks</a>
+          <a href="#ablations">Ablations</a>
+          <a href="#citation">Citation</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="post-shell">
+      <div class="post-heading">
+        <div class="post-kicker">SphereLab Research</div>
+        <h1 class="post-title">PixelWorld: Physically Consistent Video Generation with Pixel Programming</h1>
+        <div class="publish-metadata">
+          <span class="authors-line">
+            ${k.map(e=>e.bold?`<strong>${e.name}</strong><sup>${e.aff}</sup>`:`${e.name}<sup>${e.aff}</sup>`).join(", ")}.
+          </span>
+          <span class="aff-line">${S.join(" &nbsp;·&nbsp; ")}</span>
+          <span class="date-line">December 2026</span>
+        </div>
+        <div class="post-links">
+          <a class="btn primary" href="#demos">▶ Explore 18 Demos &amp; Full Code</a>
+          <a class="btn" href="#citation">📄 Paper / BibTeX</a>
+          <a class="btn" href="https://github.com/Sphere-AI-Lab/PixelWorld" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="post-content-shell">
+        <nav class="left-toc" aria-label="Table of contents">
+          <ul class="toc-list" id="toc-list">
+            <li class="toc-item"><a href="#overview" class="is-active">Overview</a></li>
+            <li class="toc-item"><a href="#demos">Interactive Demos (18)</a></li>
+            <li class="toc-item"><a href="#abstract">Abstract</a></li>
+            <li class="toc-item"><a href="#method">Pixel Programming</a></li>
+            <li class="toc-item"><a href="#results">Benchmark Results</a></li>
+            <li class="toc-item"><a href="#ablations">Ablations &amp; Cost</a></li>
+            <li class="toc-item"><a href="#citation">Citation</a></li>
+          </ul>
+        </nav>
+
+        <article class="content">
+          <section id="overview">
+            <blockquote class="epigraph">
+              <b>PixelWorld</b> is a simple, training-free framework and evaluation suite for <em>pixel programming</em>: an LLM writes and executes Python code to compute both scene dynamics and RGB frames directly—without an external physics engine, 3D renderer, or diffusion model.
+            </blockquote>
+
+            <div class="hero-video-strip" id="hero-video-strip">
+              <div class="hero-vtile" data-jump="astra_piq_0001">
+                <video src="./media/astra_piq_01.mp4" autoplay loop muted playsinline></video>
+                <div class="hero-vtile-cap"><strong>Physics-IQ · I2V</strong><span>GPT-6.3-Astra · Full Code (496L)</span></div>
+              </div>
+              <div class="hero-vtile" data-jump="astra_robojudge_0041">
+                <video src="./media/astra_robojudge_0041.mp4" autoplay loop muted playsinline></video>
+                <div class="hero-vtile-cap"><strong>RoboJudge · Embodied</strong><span>GPT-6.3-Astra · Full Code (388L)</span></div>
+              </div>
+              <div class="hero-vtile" data-jump="astra_pcve_heavy">
+                <video src="./media/astra_pcve_heavy_striker.mp4" autoplay loop muted playsinline></video>
+                <div class="hero-vtile-cap"><strong>PCVE · Video Editing</strong><span>GPT-6.3-Astra · 0.788 SOTA</span></div>
+              </div>
+              <div class="hero-vtile" data-jump="astra_phygen_001">
+                <video src="./media/astra_phygen_001.mp4" autoplay loop muted playsinline></video>
+                <div class="hero-vtile-cap"><strong>PhyGenBench · T2V</strong><span>GPT-6.3-Astra · 0.833 SOTA</span></div>
+              </div>
+            </div>
+
+            <div class="pipeline-compare">
+              <div class="pipe-card">
+                <div class="pipe-kicker">1 · Video Diffusion</div>
+                <div class="pipe-flow">
+                  <span class="pipe-node">Prompt / Frame</span>
+                  <span class="pipe-arrow">→</span>
+                  <span class="pipe-node">Sample Noise</span>
+                  <span class="pipe-arrow">→</span>
+                  <span class="pipe-node">RGB</span>
+                </div>
+                <p class="pipe-note">Visually realistic, but struggles with quantitative physical consistency and counterfactual edits.</p>
+              </div>
+              <div class="pipe-card">
+                <div class="pipe-kicker">2 · Hybrid 3D + Diffusion</div>
+                <div class="pipe-flow">
+                  <span class="pipe-node">LLM</span>
+                  <span class="pipe-arrow">→</span>
+                  <span class="pipe-node">3D Engine</span>
+                  <span class="pipe-arrow">→</span>
+                  <span class="pipe-node">Diffusion</span>
+                </div>
+                <p class="pipe-note">3D scene construction can distort geometry or materials, and downstream diffusion can alter prescribed motion or background.</p>
+              </div>
+              <div class="pipe-card ours">
+                <div class="pipe-kicker">3 · PixelWorld (Pixel Programming)</div>
+                <div class="pipe-flow">
+                  <span class="pipe-node accent">LLM</span>
+                  <span class="pipe-arrow">→</span>
+                  <span class="pipe-node accent">Python Code</span>
+                  <span class="pipe-arrow">→</span>
+                  <span class="pipe-node accent">RGB Frames</span>
+                </div>
+                <p class="pipe-note">Unifies dynamics &amp; pixel synthesis in one LLM—reusing real pixels directly, inspectable and training-free.</p>
+              </div>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-head">
+                <div class="chart-title">Multi-Benchmark Physical Accuracy (Scaled to 0–100)</div>
+                <div class="chart-legend">
+                  <span><i style="background:#1e6f50"></i>PixelWorld (GPT-6.3-Astra)</span>
+                  <span><i style="background:#6488b4"></i>Best 3D + Diffusion</span>
+                  <span><i style="background:#b8bec6"></i>Best Diffusion</span>
+                </div>
+              </div>
+              ${[{name:"Physics-IQ",ours:60.46,hybrid:47.16,diff:51.11},{name:"Last Exam",ours:73.54,hybrid:65.52,diff:57.76},{name:"PhyGenBench",ours:83.3,hybrid:77.8,diff:61},{name:"PCVE Edit",ours:78.8,hybrid:49.2,diff:0,diffLabel:"−4.2"},{name:"OmniPhys",ours:52.6,hybrid:null,diff:43.8},{name:"PhyEditBench",ours:82.5,hybrid:null,diff:76}].map(e=>`
+                <div class="bar-row">
+                  <div class="bar-bench">${e.name}</div>
+                  <div class="bar-tracks">
+                    <div class="bar-track"><div class="bar-fill ours" style="width:${e.ours}%"></div><span class="bar-val">${e.ours}</span></div>
+                    ${e.hybrid!==null?`<div class="bar-track"><div class="bar-fill hybrid" style="width:${e.hybrid}%"></div><span class="bar-val">${e.hybrid}</span></div>`:""}
+                    <div class="bar-track"><div class="bar-fill diff" style="width:${Math.max(1.5,e.diff)}%"></div><span class="bar-val">${e.diffLabel||e.diff}</span></div>
+                  </div>
+                </div>`).join("")}
+            </div>
+
+            <div class="contrib-grid">
+              <div class="contrib">
+                <div class="contrib-num">01 · Paradigm</div>
+                <div class="contrib-title">Direct Pixel Programming</div>
+                <p class="contrib-text">One training-free coding-agent interface unifies I2V, T2V, video editing, embodied rollouts, and image tasks directly in RGB space.</p>
+              </div>
+              <div class="contrib">
+                <div class="contrib-num">02 · 9 / 9 Benchmarks</div>
+                <div class="contrib-title">State-of-the-Art Physics</div>
+                <p class="contrib-text">With GPT-6.3-Astra, PixelWorld ranks #1 across all nine benchmarks: 60.46 Physics-IQ, 73.54 Last Exam, 0.833 PhyGenBench, and 0.788 PCVE.</p>
+              </div>
+              <div class="contrib">
+                <div class="contrib-num">03 · Vision-Free Physics</div>
+                <div class="contrib-title">58.41 Without Seeing</div>
+                <p class="contrib-text">Even with visual input disabled to the LLM, GPT-6.3-Astra exceeds every evaluated video diffusion baseline by probing pixel arrays in code.</p>
+              </div>
+              <div class="contrib">
+                <div class="contrib-num">04 · Efficiency</div>
+                <div class="contrib-title">$0.258 per 5s 720p Clip</div>
+                <p class="contrib-text">GPT-6.2-Sol at Medium beats Seedance 2.5 on Physics-IQ at roughly one fifth of its listed clip price and below MiniMax H3.</p>
+              </div>
+            </div>
+          </section>
+
+          <section id="demos">
+            <h2>Interactive Demos &amp; Complete Generated Code</h2>
+            <p>
+              Browse <strong>18 real rollouts</strong> spanning five models (<strong>GPT-6.3-Astra</strong>, <strong>Gemini Hydrogen</strong>, <strong>Claude Opus 5.5</strong>, <strong>GPT-6.2-Sol</strong>) across seven benchmarks. Every card shows its exact model and benchmark; click any card to inspect the video and its Python code below. Cards marked <strong>Full Code</strong> load the complete, unabridged <code>generate.py</code> produced by the LLM.
+            </p>
+            <div class="filter-bar" id="demo-filters">
+              <button class="filter-btn active" data-filter="all">All (18)</button>
+              <button class="filter-btn" data-filter="embodied">Embodied (4)</button>
+              <button class="filter-btn" data-filter="piq">Physics-IQ (4)</button>
+              <button class="filter-btn" data-filter="wmle">Last Exam (4)</button>
+              <button class="filter-btn" data-filter="pcve">PCVE Edit (4)</button>
+              <button class="filter-btn" data-filter="t2v">PhyGenBench T2V (2)</button>
+            </div>
+            <div class="demo-grid" id="demo-grid"></div>
+            <div class="inspector-panel" id="demo-inspector"></div>
+          </section>
+
+          <section id="abstract">
+            <h2>Abstract</h2>
+            <p>
+              Video generators produce visually realistic videos, yet still struggle with physical consistency. To enforce explicit physics, recent hybrid approaches decouple 3D simulation from diffusion rendering, yet 3D scene construction can distort geometry or materials and downstream diffusion can still alter the prescribed motion or background. We observe that LLMs can write code not only to model a scene and its physical dynamics, but also to directly output the resulting RGB frames.
+            </p>
+            <p>
+              Building on this capability, we present <strong>PixelWorld</strong>, a simple, training-free framework and evaluation suite for <em>pixel programming</em>, in which an LLM writes and runs code to compute both scene dynamics and RGB frames directly, without an external physics engine, 3D renderer, or diffusion model. Across 14 LLMs and nine benchmarks covering physical video, embodied video, and image tasks, PixelWorld with GPT-6.3-Astra matches or outperforms all compared diffusion and hybrid baselines on every benchmark. With GPT-6.2-Sol held fixed, pixel programming also outperforms both Blender programming and Blender followed by diffusion on all four video benchmarks. Further analyses show that pixel programming outperforms diffusion baselines even without visual input to the LLM and can achieve lower generation cost than commercial video APIs.
+            </p>
+          </section>
+
+          <section id="method">
+            <h2>Pixel Programming</h2>
+            <p>
+              Given a task specification <code>τ = (q, X, s)</code> consisting of a text prompt <code>q</code>, optional visual inputs <code>X</code>, and an output contract <code>s</code>, an LLM <code>M_θ</code> drives a coding agent <code>A_θ</code> inside an isolated offline Python workspace with standard numerical and image-processing libraries only.
+            </p>
+            <div class="algo-box">
+              <div class="algo-title">Algorithm 1 &nbsp; Pixel programming in PixelWorld</div>
+              <div class="algo-lines">
+                <div><span class="ln">1:</span> <strong>for</strong> k = 1, …, K <strong>do</strong></div>
+                <div><span class="ln">2:</span> &nbsp;&nbsp;H ← {(q, s)} (plus X if vision is enabled); &nbsp; P, Y ← ∅</div>
+                <div><span class="ln">3:</span> &nbsp;&nbsp;<strong>while</strong> not finished and output tokens &lt; B <strong>do</strong></div>
+                <div><span class="ln">4:</span> &nbsp;&nbsp;&nbsp;&nbsp;Sample action a ~ M<sub>θ</sub>(· | H)</div>
+                <div><span class="ln">5:</span> &nbsp;&nbsp;&nbsp;&nbsp;<strong>if</strong> a = EDIT <strong>then</strong> (P, f) ← Edit(P, a)</div>
+                <div><span class="ln">6:</span> &nbsp;&nbsp;&nbsp;&nbsp;<strong>else if</strong> a = EXEC <strong>then</strong> (Y, f) ← Exec(P; τ)</div>
+                <div><span class="ln">7:</span> &nbsp;&nbsp;&nbsp;&nbsp;<strong>else if</strong> a = INSPECT <strong>then</strong> f ← Inspect(a; X, Y)</div>
+                <div><span class="ln">8:</span> &nbsp;&nbsp;&nbsp;&nbsp;H ← H ∪ {(a, f)}</div>
+                <div><span class="ln">9:</span> &nbsp;&nbsp;<strong>end while</strong></div>
+                <div><span class="ln">10:</span> &nbsp;&nbsp;<strong>if</strong> Valid(Y; s) <strong>then return</strong> (Y, P)</div>
+                <div><span class="ln">11:</span> <strong>end for</strong></div>
+                <div><span class="ln">12:</span> <strong>return</strong> failure</div>
+              </div>
+            </div>
+
+            <h3>Illustrative Walkthrough: How One Python Script Generates a Grasp Video</h3>
+            <p>
+              On RoboJudge (Case 0041), <strong>GPT-6.3-Astra</strong> writes a single 388-line Python program that decomposes the photographed workspace, plans a synchronized rigid-body trajectory, and renders every frame back-to-front without any neural video decoder.
+            </p>
+            <div class="fig2-walkthrough">
+              <div class="fig2-top">
+                <div class="fig2-prompt-box">
+                  <div class="fig2-kicker">RoboJudge · Case 0041 · GPT-6.3-Astra</div>
+                  <p class="fig2-prompt">“Place the pink dragon fruit onto the grey round plate using a rigid, physically consistent robotic grasp.”</p>
+                  <div class="fig2-actions">
+                    <button class="btn primary" data-jump="astra_robojudge_0041">Inspect Full 388-Line generate.py ↑</button>
+                  </div>
+                </div>
+                <div class="fig2-live-box">
+                  <video src="./media/astra_robojudge_0041.mp4" autoplay loop muted playsinline controls></video>
+                  <div class="fig2-live-cap">Live rendered RGB output (120 frames · 24 FPS · pure Python/NumPy)</div>
+                </div>
+              </div>
+              <div class="fig2-steps">
+                <div class="fig2-step">
+                  <img src="./media/fig2_step1.jpg" alt="Step 1: Initial Frame and Segmentation" />
+                  <div class="fig2-step-body">
+                    <div class="fig2-step-num">01 · t = 0.0 s · Segment &amp; Inpaint</div>
+                    <p>Segments hands and dragon fruit from frame 0 and reconstructs exposed table pixels from nearby wood texture.</p>
+                  </div>
+                </div>
+                <div class="fig2-step">
+                  <img src="./media/fig2_step2.jpg" alt="Step 2: Contact and Lift" />
+                  <div class="fig2-step-body">
+                    <div class="fig2-step-num">02 · t = 1.5 s · Grip Contact &amp; Lift</div>
+                    <p>Keeps the fruit stationary until fingers close, then couples fruit and grip points under one shared rigid transform.</p>
+                  </div>
+                </div>
+                <div class="fig2-step">
+                  <img src="./media/fig2_step3.jpg" alt="Step 3: Depth-Ordered Transport" />
+                  <div class="fig2-step-body">
+                    <div class="fig2-step-num">03 · t = 3.0 s · Occlusion Layering</div>
+                    <p>Composites rear fingers → dragon fruit → front fingers back-to-front so occlusion stays consistent at every frame.</p>
+                  </div>
+                </div>
+                <div class="fig2-step">
+                  <img src="./media/fig2_step4.jpg" alt="Step 4: Placement on Plate" />
+                  <div class="fig2-step-body">
+                    <div class="fig2-step-num">04 · t = 4.6 s · Plate Placement</div>
+                    <p>Lowers the fruit smoothly onto the plate center with soft contact shadows while preserving the static workspace pixel-for-pixel.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="results">
+            <h2>Benchmark Results</h2>
+            <p>
+              Across 14 multimodal LLMs and nine benchmarks, PixelWorld with <strong>GPT-6.3-Astra</strong> matches or outperforms all compared video diffusion, image diffusion, and hybrid baselines.
+            </p>
+            <div class="filter-bar" id="result-tabs">
+              <button class="filter-btn active" data-tab="video">Physical Video (4)</button>
+              <button class="filter-btn" data-tab="embodied">Embodied Video (3)</button>
+              <button class="filter-btn" data-tab="image">Physical Image (2)</button>
+              <button class="filter-btn" data-tab="controlled">Controlled Blender</button>
+            </div>
+            <div class="table-scroll" id="result-container"></div>
+          </section>
+
+          <section id="ablations">
+            <h2>Ablations &amp; Analysis</h2>
+            <h3>1. Effect of Visual Access</h3>
+            <p>
+              Disabling visual input to the LLM (text-only feedback while Python still reads input pixel arrays), GPT-6.3-Astra scores <strong>58.41</strong> on Physics-IQ and <strong>0.815</strong> on PCVE, exceeding every evaluated video generation baseline.
+            </p>
+            <div class="table-scroll">
+              <table class="method-table">
+                <thead>
+                  <tr><th>Model</th><th>Physics-IQ w/o Vis</th><th>Physics-IQ w/ Vis</th><th>PCVE w/o Vis</th><th>PCVE w/ Vis</th></tr>
+                </thead>
+                <tbody>
+                  ${q.map((e,d)=>`<tr class="${d===0?"best-row":""}"><td>${e.model}</td><td>${e.piqNo.toFixed(2)}</td><td>${e.piqYes.toFixed(2)}</td><td>${e.pcveNo.toFixed(3)}</td><td>${e.pcveYes.toFixed(3)}</td></tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
+
+            <h3>2. Reference Pixels &amp; Photographic Realism</h3>
+            <p>
+              When reference pixels are available (Physics-IQ and PCVE), direct pixel programming reuses real scene textures to approach MiniMax H3 in realism (4.77 vs. 4.95) while outperforming it in PSNR (35.03 vs. 21.26 dB on PCVE) and FVD (252.4 vs. 333.5 on Physics-IQ). On text-only PhyGenBench, synthesizing photorealistic appearance from scratch remains a key open frontier.
+            </p>
+            <figure class="bordered">
+              <img src="./media/fig_appearance.png" alt="Visual quality pairs across Physics-IQ, PCVE, and PhyGenBench" />
+              <figcaption>Matched visual-quality pairs across I2V (Physics-IQ), V2V (PCVE), and T2V (PhyGenBench).</figcaption>
+            </figure>
+
+            <h3>3. Test-Time Compute &amp; Cost Scaling</h3>
+            <p>
+              GPT-6.2-Sol at Medium effort scores <strong>52.72</strong> on Physics-IQ at an estimated <strong>$0.258</strong> per 5-second 720p video—roughly one fifth of Seedance 2.5’s listed clip price and below MiniMax H3.
+            </p>
+            <figure class="bordered">
+              <img src="./media/fig_cost.png" alt="Physics-IQ score vs cost Pareto frontier" />
+              <figcaption>Reasoning effort and estimated API token cost per accepted 720p/24 FPS video on Physics-IQ.</figcaption>
+            </figure>
+          </section>
+
+          <section id="citation">
+            <h2>Citation</h2>
+            <div class="bibtex-block">
+              <button class="code-btn copy-btn" id="copy-bib">Copy</button>
+              <pre style="margin:0;">${w(x)}</pre>
+            </div>
+          </section>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      PixelWorld · SphereLab (Rotating Sphere) · Direct Pixel Programming
+    </footer>
+  `;const a=document.querySelector("#demo-grid"),t=document.querySelector("#demo-inspector"),n=document.querySelector("#demo-filters");let s="all",r=f[0].id,l=!1;async function T(e){const d=e.mode==="compare"?`
+          <div class="compare-pair">
+            <div>
+              <div class="compare-label">${e.compareLabels[0]}</div>
+              <video src="${e.video}" autoplay loop muted playsinline controls></video>
+            </div>
+            <div>
+              <div class="compare-label">${e.compareLabels[1]}</div>
+              <video src="${e.compareVideo}" autoplay loop muted playsinline controls></video>
+            </div>
+          </div>
+        `:`<video src="${e.video}" autoplay loop muted playsinline controls></video>`;let i=e.code||"# Loading complete generate.py ...";if(e.fullCodeFile)if(v.has(e.fullCodeFile))i=v.get(e.fullCodeFile);else try{i=await(await fetch(e.fullCodeFile)).text(),v.set(e.fullCodeFile,i)}catch{i="# Unable to load full generate.py file."}const C=i.split(`
+`).length;t.innerHTML=`
+      <div class="inspector-head">
+        <div>
+          <span class="inspector-title">${e.title}</span>
+          <div class="chip-row" style="margin-top:5px;">
+            <span class="chip model-${e.modelTone}">Model: ${e.model}</span>
+            <span class="chip bench">${e.benchmark}</span>
+            ${e.fullCodeFile?`<span class="chip fullcode">Full generate.py (${C} lines)</span>`:""}
+          </div>
+        </div>
+      </div>
+      <div class="inspector-media">
+        ${d}
+        <p class="inspector-prompt"><strong>Prompt:</strong> ${e.prompt}</p>
+      </div>
+      <div class="code-toolbar">
+        <span>${e.codeTitle}</span>
+        <div class="code-toolbar-actions">
+          ${e.fullCodeFile?`<button class="code-btn" id="toggle-expand">${l?"Collapse":"Expand Full Code"}</button>`:""}
+          <button class="code-btn" id="copy-code">Copy Code</button>
+          ${e.fullCodeFile?`<a class="code-btn" href="${e.fullCodeFile}" download="${e.id}_generate.py">Download .py</a>`:""}
+        </div>
+      </div>
+      <div class="code-viewer ${l?"expanded":""}" id="code-viewer">
+        ${B(i)}
+      </div>
+    `;const h=t.querySelector("#toggle-expand");h&&h.addEventListener("click",()=>{l=!l,t.querySelector("#code-viewer").classList.toggle("expanded",l),h.textContent=l?"Collapse":"Expand Full Code"});const g=t.querySelector("#copy-code");g.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(i),g.textContent="Copied!",setTimeout(()=>g.textContent="Copy Code",1600)}catch{g.textContent="Select & Copy"}})}function p(){const e=s==="all"?f:f.filter(i=>i.filter===s);!e.some(i=>i.id===r)&&e.length&&(r=e[0].id),n.querySelectorAll("button").forEach(i=>{i.classList.toggle("active",i.dataset.filter===s)}),a.innerHTML=e.map(i=>`
+      <article class="demo-card ${i.id===r?"active":""}" data-id="${i.id}">
+        <video autoplay loop muted playsinline preload="metadata"><source src="${i.video}" type="video/mp4"></video>
+        <div class="demo-body">
+          <div class="chip-row">
+            <span class="chip model-${i.modelTone}">${i.model}</span>
+            <span class="chip bench">${i.benchmark}</span>
+            ${i.fullCodeFile?'<span class="chip fullcode">Full Code</span>':""}
+          </div>
+          <h4 class="demo-title">${i.title}</h4>
+          <p class="demo-prompt">${i.prompt}</p>
+        </div>
+      </article>`).join(""),a.querySelectorAll(".demo-card").forEach(i=>{i.addEventListener("click",()=>{r=i.dataset.id,l=!1,p(),t.scrollIntoView({behavior:"smooth",block:"nearest"})})});const d=e.find(i=>i.id===r)||e[0];T(d)}n.querySelectorAll("button").forEach(e=>{e.addEventListener("click",()=>{s=e.dataset.filter,p()})}),document.querySelectorAll("[data-jump]").forEach(e=>{e.addEventListener("click",()=>{s="all",r=e.dataset.jump,l=!0,p(),t.scrollIntoView({behavior:"smooth",block:"start"})})}),p();const b=document.querySelector("#result-tabs"),m=document.querySelector("#result-container");function y(e){b.querySelectorAll("button").forEach(d=>d.classList.toggle("active",d.dataset.tab===e)),e==="video"&&(m.innerHTML=V()),e==="embodied"&&(m.innerHTML=I()),e==="image"&&(m.innerHTML=$()),e==="controlled"&&(m.innerHTML=M())}b.querySelectorAll("button").forEach(e=>e.addEventListener("click",()=>y(e.dataset.tab))),y("video");const _=[...document.querySelectorAll("#toc-list a")],P=_.map(e=>document.querySelector(e.getAttribute("href"))).filter(Boolean);window.addEventListener("scroll",()=>{var d;let e=(d=P[0])==null?void 0:d.id;for(const i of P)i.getBoundingClientRect().top<=120&&(e=i.id);_.forEach(i=>i.classList.toggle("is-active",i.getAttribute("href")==="#"+e))},{passive:!0});const u=document.querySelector("#copy-bib");u.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(x),u.textContent="Copied!",setTimeout(()=>u.textContent="Copy",1600)}catch{u.textContent="Select & Copy"}})}W();
