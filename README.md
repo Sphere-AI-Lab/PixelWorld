@@ -10,10 +10,10 @@
 </p>
 
 <p>
-  <strong>Siyuan Ma</strong><sup>1</sup>, Ruotian Peng<sup>2,3</sup>, Yuntian Wang<sup>4</sup>, YuAn Wang<sup>5</sup>, Yu Qi<sup>6</sup>, Wenqian Zhang<sup>4</sup>, Feiyang Liu<sup>7</sup>, Cheng Ye<sup>8</sup>, Yixuan Ye<sup>9</sup>, Yatian Pang<sup>10</sup>, Siyuan Wang<sup>1</sup>, Zhen Liu<sup>4</sup>, Yandong Wen<sup>2</sup>, <strong>Weiyang Liu</strong><sup>1</sup>
+  <strong>Siyuan Ma</strong><sup>1,2</sup>, Ruotian Peng<sup>3,4</sup>, Yuntian Wang<sup>5,2</sup>, YuAn Wang<sup>2</sup>, Yu Qi<sup>6</sup>, Wenqian Zhang<sup>5</sup>, Feiyang Liu<sup>7</sup>, Cheng Ye<sup>8</sup>, Yixuan Ye<sup>9</sup>, Yatian Pang<sup>10</sup>, Siyuan Wang<sup>1</sup>, Zhen Liu<sup>5</sup>, Yandong Wen<sup>3</sup>, <strong>Weiyang Liu</strong><sup>1</sup>
 </p>
 <p>
-  <sup>1</sup>CUHK &nbsp;·&nbsp; <sup>2</sup>Westlake University &nbsp;·&nbsp; <sup>3</sup>ZJU &nbsp;·&nbsp; <sup>4</sup>CUHK-SZ &nbsp;·&nbsp; <sup>5</sup>Independent &nbsp;·&nbsp; <sup>6</sup>NEU &nbsp;·&nbsp; <sup>7</sup>SCUT &nbsp;·&nbsp; <sup>8</sup>UCSD &nbsp;·&nbsp; <sup>9</sup>CSU &nbsp;·&nbsp; <sup>10</sup>NVIDIA
+  <sup>1</sup>CUHK &nbsp;·&nbsp; <sup>2</sup>ByteDance &nbsp;·&nbsp; <sup>3</sup>Westlake University &nbsp;·&nbsp; <sup>4</sup>ZJU &nbsp;·&nbsp; <sup>5</sup>CUHK-SZ &nbsp;·&nbsp; <sup>6</sup>NEU &nbsp;·&nbsp; <sup>7</sup>SCUT &nbsp;·&nbsp; <sup>8</sup>UCSD &nbsp;·&nbsp; <sup>9</sup>CSU &nbsp;·&nbsp; <sup>10</sup>NVIDIA
 </p>
 
 <br/>
