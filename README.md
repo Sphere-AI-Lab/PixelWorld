@@ -82,12 +82,12 @@ Across 9 benchmarks spanning physical video generation and editing, embodied vid
 | Seedance 2.5 | <u>42.43</u> | <u>57.76</u> | — | <u>−0.087</u> |
 | MiniMax H3 | <u>39.79</u> | <u>54.89</u> | <u>0.610</u> | <u>−0.096</u> |
 | *Hybrid baselines (prior work)* | | | | |
-| Claude + Blender + Seedance 2.5 | — | <u>65.52</u> | — | N/A |
+| Claude + Blender + Seedance 2.5 | — | <u>65.52</u><sup>†</sup> | — | N/A |
 | Video-Coder-9B + MiniMax H3 | — | — | <u>0.670</u> | N/A |
 | VideoPhysEdit + Wan-Move | N/A | N/A | N/A | <u>0.492</u> |
 | *Controlled baselines (fixed GPT-6.2-Sol)* | | | | |
-| GPT-6.2-Sol + Blender 4.5 | 42.36 | 45.96 | 0.769 | 0.323 |
-| GPT-6.2-Sol + Blender + MiniMax H3 Turbo | 47.16 | 51.52 | 0.778 | 0.098 |
+| GPT-6.2-Sol + Blender 4.5 | 42.36<sup>†</sup> | 45.96<sup>†</sup> | 0.769 | 0.323 |
+| GPT-6.2-Sol + Blender + MiniMax H3 Turbo | 47.16<sup>†</sup> | 51.52<sup>†</sup> | 0.778 | 0.098 |
 | *PixelWorld (pixel programming)* | | | | |
 | **GPT-6.3-Astra** | **60.46** | **73.54** | **0.833** | **0.788** |
 | Gemini Hydrogen | 54.93 | 62.47 | **0.833** | 0.746 |
